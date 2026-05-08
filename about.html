@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MermaidNow - Professional Mermaid & Underwater Performer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === RESET & CORE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* === THEME VARIABLES (Deep Ocean Mermaid Theme) === */
+        :root {
+            --bg-color: #F0FDF4; /* Mint/Seafoam 50 */
+            --bg-secondary: #E0F2FE; /* Sky 100 */
+            --bg-card: #FFFFFF; 
+            --text-main: #064E3B; /* Emerald 900 */
+            --text-muted: #334155;
+            --accent-color: #0D9488; /* Teal 600 */
+            --accent-dark: #0F766E; /* Teal 700 */
+            --border-color: #CCFBF1; /* Teal 100 */
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --drawer-bg: #FFFFFF;
+            --drawer-text: #064E3B;
+            --menu-hover-bg: rgba(13, 148, 136, 0.08); 
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            --bg-color: #082F49; /* Sky 900 */
+            --bg-secondary: #0C4A6E; /* Sky 800 */
+            --bg-card: #042F2E; /* Teal 950 */
+            --text-main: #CCFBF1; /* Teal 100 */
+            --text-muted: #99F6E4; /* Teal 200 */
+            --accent-color: #2DD4BF; /* Teal 400 */
+            --accent-dark: #5EEAD4; /* Teal 300 */
+            --border-color: #115E59; /* Teal 800 */
+            --nav-bg: rgba(8, 47, 73, 0.90);
+            --drawer-bg: #082F49;
+            --drawer-text: #CCFBF1;
+            --menu-hover-bg: rgba(45, 212, 191, 0.15); 
+        }
+
+        /* RTL SUPPORT */
+        [dir="rtl"] .fa-arrow-right,
+        [dir="rtl"] .fa-arrow-left { transform: rotate(180deg); }
+        [dir="rtl"] .fullscreen-menu { right: auto; left: 0; transform: translateX(-100%); border-left: none; border-right: 1px solid var(--border-color); }
+
+        /* === ANIMATIONS === */
+        @keyframes subtleZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        .animate-zoom { animation: subtleZoom 20s infinite alternate ease-in-out; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        /* === NAVBAR DESIGN === */
+        .navbar { 
+            position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1000;
+            background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            padding: 14px 24px; transition: all 0.3s ease;
+        }
+        
+        .nav-link { 
+            position: relative; padding: 10px 16px; margin: 0 4px;
+            color: var(--text-main); text-decoration: none; font-size: 13.5px; 
+            font-weight: 600; text-transform: capitalize; letter-spacing: 0.3px; 
+            transition: all 0.3s ease; border-radius: 8px;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer; 
+        }
+        
+        .nav-link::before {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 0%; height: 3px; background-color: var(--accent-color); 
+            border-top-left-radius: 4px; border-top-right-radius: 4px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover, .nav-link.active { 
+            background-color: var(--menu-hover-bg); color: var(--accent-color); 
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before { width: 60%; }
+        
+        /* Dropdowns */
+        .dropdown { position: relative; display: flex; align-items: center; height: 100%; }
+        .dropdown-menu { 
+            position: absolute; top: 100%; left: 0; transform: translateY(10px); 
+            margin-top: 5px; opacity: 0; visibility: hidden; transition: all 0.2s ease; z-index: 100; 
+        }
+        .dropdown-inner { 
+            background: var(--bg-card); border: 1px solid var(--border-color); 
+            border-radius: 8px; min-width: 220px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); padding: 8px 0; 
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        
+        .dropdown-item { 
+            display: block; padding: 12px 20px; 
+            color: var(--text-main); text-decoration: none; font-size: 13px; font-weight: 500; 
+            transition: all 0.2s; text-align: start; white-space: nowrap; border-inline-start: 3px solid transparent;
+        }
+        .dropdown-item:hover { 
+            background: var(--menu-hover-bg); color: var(--accent-color); padding-inline-start: 24px; border-inline-start-color: var(--accent-color);
+        }
+
+        /* PILL TOGGLE */
+        .theme-toggle-pill { width: 52px; height: 26px; background: var(--bg-secondary); border-radius: 30px; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; border: 1px solid var(--border-color); }
+        .theme-toggle-pill i { font-size: 10px; z-index: 1; }
+        .theme-toggle-pill .fa-sun { color: #f59e0b; }
+        .theme-toggle-pill .fa-moon { color: #999; }
+        .theme-toggle-pill .thumb { position: absolute; top: 2px; inset-inline-start: 2px; width: 20px; height: 20px; background: white; border-radius: 50%; transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.2); z-index: 2; }
+        body.dark-mode .theme-toggle-pill .thumb { transform: translateX(26px); background: #0C4A6E; }
+        [dir="rtl"] body.dark-mode .theme-toggle-pill .thumb { transform: translateX(-26px); }
+
+        /* BUTTONS */
+        .btn { padding: 10px 24px; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 6px; box-sizing: border-box; }
+        .btn-solid { background: var(--accent-color); color: #FFFFFF !important; border: 2px solid var(--accent-color); }
+        .btn-solid:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 15px -3px rgba(13, 148, 136, 0.25); }
+        .btn-outline { border: 2px solid var(--border-color); color: var(--text-main); background: var(--bg-card); }
+        .btn-outline:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-2px); }
+
+        /* MOBILE OVERLAY BACKGROUND */
+        .drawer-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); z-index: 1000;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(4px);
+        }
+        .drawer-overlay.active { opacity: 1; visibility: visible; }
+
+        /* HAMBURGER MENU */
+        .fullscreen-menu { 
+            position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 380px;
+            background: var(--drawer-bg); border-left: 1px solid var(--border-color);
+            z-index: 1001; display: flex; flex-direction: column; color: var(--drawer-text); 
+            opacity: 0; visibility: hidden; transform: translateX(100%); 
+            transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1); box-shadow: -15px 0 40px rgba(0,0,0,0.1);
+        }
+        .fullscreen-menu.active { opacity: 1; visibility: visible; transform: translateX(0); }
+        
+        .mobile-link { 
+            display: block; width: 100%; padding: 16px 0;
+            font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--text-main); text-decoration: none; transition: all 0.3s; 
+            border-bottom: 1px dashed var(--border-color); text-align: start;
+        }
+        .mobile-link:hover { color: var(--accent-color); padding-inline-start: 8px; }
+
+        /* FOOTER */
+        footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding-top: 60px; }
+        footer h4 { color: var(--text-main); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; } 
+        footer a, footer li, footer span { color: var(--text-muted); text-decoration: none; transition: all 0.3s; font-size: 0.95rem; }
+        footer a:hover { color: var(--accent-color); }
+        .social-link-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; transition: all 0.3s; color: var(--text-main); background: var(--bg-card); }
+        .social-link-circle:hover { background: var(--accent-color); color: #FFFFFF; border-color: var(--accent-color); transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid var(--border-color); padding: 24px 0; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="max-w-[1440px] mx-auto w-full flex items-center justify-between relative">
+            
+            <div class="flex items-center flex-1 w-full justify-start">
+                <a href="index.html" class="brand-font text-2xl lg:text-3xl font-bold tracking-tight" style="color: var(--accent-dark); text-decoration: none;">MermaidNow</a>
+            </div>
+            
+            <div class="hidden xl:flex justify-center items-center shrink-0">
+                <div class="dropdown">
+                    <div class="nav-link">Home <i class="fas fa-chevron-down text-[8px] ms-1 opacity-70"></i></div>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <a href="index.html" class="dropdown-item">Home Page 1</a>
+                            <a href="home-2.html" class="dropdown-item">Home Page 2</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="hidden xl:flex items-center justify-end flex-1 w-full gap-3">
+                <a href="login.html" class="btn btn-outline min-w-[95px] h-[38px] !p-0 !text-[11px] flex items-center justify-center">Login</a> 
+                <a href="register.html" class="btn btn-solid min-w-[95px] h-[38px] !p-0 !text-[11px] flex items-center justify-center">Register</a>
+                
+                <div class="w-px h-6 bg-[var(--border-color)] mx-2"></div>
+                
+                <button id="rtl-btn" class="text-[9px] font-black text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-secondary)] transition-all uppercase tracking-widest border border-[var(--border-color)] px-2.5 py-1.5 rounded">RTL</button>
+                
+                <div id="theme-toggle-desktop" class="theme-toggle-pill" title="Toggle Dark Mode">
+                    <i class="fas fa-sun"></i><i class="fas fa-moon"></i><div class="thumb"></div>
+                </div>
+            </div>
+
+            <div class="xl:hidden flex items-center justify-end flex-1 w-full">
+                <button id="mobile-btn" class="w-10 h-10 rounded bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-main)] hover:text-white hover:bg-[var(--accent-color)] hover:border-[var(--accent-color)] transition-all shadow-sm">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+    
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <div class="fullscreen-menu" id="fullscreen-menu">
+        <div class="w-full px-6 py-5 flex justify-between items-center border-b border-[var(--border-color)] shrink-0 bg-[var(--bg-secondary)]">
+            <a href="index.html" class="brand-font text-2xl lg:text-3xl font-bold tracking-tight" style="color: var(--accent-dark); text-decoration: none;">MermaidNow</a>
+            <button id="close-menu" class="w-8 h-8 rounded border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent-color)] hover:text-[var(--accent-color)] transition-all text-lg bg-[var(--bg-card)] text-[var(--text-muted)]">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="flex flex-col items-start justify-start px-6 py-4 w-full overflow-y-auto flex-1">
+            <a href="index.html" class="mobile-link">Home Page 1</a>
+            <a href="home-2.html" class="mobile-link">Home Page 2</a>
+            <a href="about.html" class="mobile-link" style="color: var(--accent-color); border-top: 1px dashed var(--border-color);">About</a>
+            <a href="services.html" class="mobile-link">Services</a>
+            <a href="pricing.html" class="mobile-link">Pricing</a>
+            <a href="blog.html" class="mobile-link">Blog</a>
+            <a href="faq.html" class="mobile-link">FAQ</a>
+            <a href="contact.html" class="mobile-link">Contact</a>
+        </div>
+
+        <div class="w-full px-6 py-6 border-t border-[var(--border-color)] flex flex-col gap-5 shrink-0 bg-[var(--bg-secondary)]">
+            <div class="flex justify-between items-center w-full">
+                <div class="flex items-center gap-3">
+                    <span class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Theme:</span>
+                    <div id="theme-toggle-mobile" class="theme-toggle-pill"><i class="fas fa-sun"></i><i class="fas fa-moon"></i><div class="thumb"></div></div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-[var(--text-muted)] font-bold text-[10px] uppercase tracking-widest">Layout:</span>
+                    <button id="rtl-toggle-mobile" class="text-[10px] font-black text-[var(--text-main)] bg-[var(--bg-card)] border border-[var(--border-color)] px-3 py-1.5 rounded hover:border-[var(--accent-color)] transition-colors">LTR / RTL</button>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-3 w-full mt-2">
+                <a href="login.html" class="btn btn-outline w-full !py-3 rounded">Login</a>
+                <a href="register.html" class="btn btn-solid w-full !py-3 rounded">Register</a>
+            </div>
+        </div>
+    </div>
+    
+    <section class="relative w-full min-h-[100dvh] flex items-center pt-28 pb-12 overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-[#082F49]">
+            <img src="images/underwater (18).jpg" alt="Mermaid backstory" class="w-full h-full object-cover object-center animate-zoom opacity-80" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#022c22]/90 via-[#022c22]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#022c22]/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-start">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-md">
+                    <i class="fas fa-heart"></i> Passion for the Ocean
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-white tracking-tight">
+                    The Journey <br>
+                    <span style="color: var(--accent-color);">Behind the Tail</span>.
+                </h1>
+                <p class="text-teal-50 text-base md:text-lg leading-relaxed max-w-xl font-normal mb-10 opacity-90">
+                    Founded on a lifelong love for the ocean and formal theatrical training, MermaidNow brings a hyper-realistic, safe, and mesmerizing aquatic experience to audiences worldwide. Learn about our master freediving certifications, custom silicone tails, and commitment to marine conservation.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <a href="services.html" class="btn btn-solid w-full sm:w-auto group !py-3 sm:!py-4 !px-8 text-sm flex justify-center items-center gap-3">
+                        <span>Explore Our Services</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
+                    </a>
+                    <a href="contact.html" class="btn border-2 border-teal-100 text-white hover:bg-white hover:text-teal-900 w-full sm:w-auto !py-3 sm:!py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 backdrop-blur-sm">
+                        <i class="fas fa-envelope"></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 hidden md:flex justify-end animate-float">
+                <div class="bg-[#042f2e]/60 backdrop-blur-xl border border-teal-500/30 rounded-2xl p-6 sm:p-8 w-full max-w-sm shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-[var(--accent-color)] flex items-center justify-center text-white text-xl shadow-lg border-2 border-teal-200">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg leading-none brand-font">Qualifications</h3>
+                            <p class="text-teal-300 text-sm mt-1">Safety & Artistry Combined</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-center gap-3 text-teal-50 text-sm border-b border-teal-500/20 pb-3">
+                            <i class="fa-solid fa-check text-[var(--accent-color)]"></i> PADI Master Freediver
+                        </li>
+                        <li class="flex items-center gap-3 text-teal-50 text-sm border-b border-teal-500/20 pb-3">
+                            <i class="fa-solid fa-check text-[var(--accent-color)]"></i> CPR & First Aid Certified
+                        </li>
+                        <li class="flex items-center gap-3 text-teal-50 text-sm border-b border-teal-500/20 pb-3">
+                            <i class="fa-solid fa-check text-[var(--accent-color)]"></i> Marine Biology Background
+                        </li>
+                        <li class="flex items-center gap-3 text-teal-50 text-sm">
+                            <i class="fa-solid fa-check text-[var(--accent-color)]"></i> B.A. in Theatrical Arts
+                        </li>
+                    </ul>
+                    <div class="pt-2 border-t border-teal-500/20">
+                        <a href="user.html" class="block text-center w-full py-3 rounded bg-white text-teal-900 font-bold hover:bg-teal-50 transition-colors text-sm shadow-md">View Media Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[var(--bg-secondary)] relative border-b border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <span class="text-[var(--accent-color)] font-bold text-xs uppercase tracking-widest block mb-3">Our Core Purpose</span>
+                <h2 class="text-3xl md:text-5xl font-bold brand-font mb-6" style="color: var(--text-main);">Mission & Vision</h2>
+                <p class="text-[var(--text-muted)] text-lg leading-relaxed">Guiding every splash, every dive, and every performance to ensure we leave a lasting, positive impact on both our audiences and our oceans.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl group border border-[var(--border-color)] min-h-[400px] flex items-end">
+                    <img src="images/underwater (4).jpg" alt="Mermaid representing mission" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#022c22] via-[#022c22]/80 to-transparent z-10"></div>
+                    <div class="relative z-20 p-10 text-white w-full text-center">
+                        <div class="w-14 h-14 rounded-full bg-teal-500 flex items-center justify-center text-white text-2xl mx-auto mb-6 shadow-lg border-2 border-teal-200">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold brand-font mb-4">Our Mission</h3>
+                        <p class="text-teal-50 leading-relaxed text-sm mb-5 opacity-90 max-w-md mx-auto">To deliver awe-inspiring, hyper-realistic underwater entertainment that bridges the gap between myth and reality. We strive to provide impeccably safe, deeply emotional, and physically demanding aquatic performances that transform ordinary events into lifelong memories.</p>
+                    </div>
+                </div>
+
+                <div class="relative rounded-3xl overflow-hidden shadow-xl group border border-[var(--border-color)] min-h-[400px] flex items-end">
+                    <img src="images/underwater (5).jpg" alt="Mermaid representing vision" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#082f49] via-[#082f49]/80 to-transparent z-10"></div>
+                    <div class="relative z-20 p-10 text-white w-full text-center">
+                        <div class="w-14 h-14 rounded-full bg-sky-500 flex items-center justify-center text-white text-2xl mx-auto mb-6 shadow-lg border-2 border-sky-200">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold brand-font mb-4">Our Vision</h3>
+                        <p class="text-sky-50 leading-relaxed text-sm mb-5 opacity-90 max-w-md mx-auto">To become the global gold standard for professional mermaid entertainment while utilizing our platform to foster a deep, enduring respect for marine ecosystems. We envision a world where the magic of the mermaid inspires real-world ocean advocacy and conservation efforts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[var(--bg-color)] relative overflow-hidden border-b border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-[8px] border-[var(--bg-card)] z-10 aspect-[3/4]">
+                    <img src="images/underwater (7).jpg" alt="Early mermaiding days" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-8 -right-8 w-48 h-48 bg-[var(--accent-color)] rounded-full opacity-10 z-0 animate-zoom"></div>
+                <div class="absolute top-12 -left-10 bg-[var(--bg-card)] rounded-xl shadow-xl p-5 border border-[var(--border-color)] z-20 animate-float hidden md:block">
+                    <p class="text-[var(--accent-color)] font-bold text-3xl brand-font">2016</p>
+                    <p class="text-[var(--text-muted)] text-xs uppercase tracking-widest font-semibold mt-1">Year Established</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col items-start">
+                <span class="text-[var(--accent-color)] font-bold text-xs uppercase tracking-widest block mb-4">Our History</span>
+                <h2 class="text-3xl lg:text-5xl font-bold brand-font mb-6 leading-tight" style="color: var(--text-main);">
+                    How the Magic <br> Began
+                </h2>
+                <div class="space-y-6 text-[var(--text-muted)] text-base leading-relaxed">
+                    <p>
+                        MermaidNow was not born overnight. It began over a decade ago with a simple childhood fascination for the ocean, combined with years of competitive swimming and theatrical studies. What started as a hobby crafting fabric tails soon evolved into a rigorous pursuit of apnea training and professional aquatic arts.
+                    </p>
+                    <p>
+                        By combining PADI Master Freediver certifications with high-end, custom-sculpted silicone tails, we bridged the gap between amateur cosplay and elite, professional entertainment. The goal was to offer something venues had never seen before: a performer who could hold their breath for minutes at a time while expressing deep emotion and athletic grace underwater.
+                    </p>
+                    <blockquote class="pl-6 border-l-4 border-[var(--accent-color)] italic font-medium text-lg text-[var(--text-main)] my-4">
+                        "We didn't just want to wear a costume; we wanted to embody the mythical creature completely—with all the physical endurance and grace that requires."
+                    </blockquote>
+                    <p>
+                        Today, MermaidNow travels the globe, bringing this highly refined craft to luxury resorts, massive public aquarium tanks, and commercial film sets.
+                    </p>
+                </div>
+                <a href="user.html" class="btn btn-outline mt-8"><i class="fa-solid fa-image mr-2"></i> View Our Archival Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[var(--bg-card)] relative border-b border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <span class="text-[var(--accent-color)] font-bold text-xs uppercase tracking-widest block mb-3">The People</span>
+                <h2 class="text-3xl md:text-5xl font-bold brand-font mb-6" style="color: var(--text-main);">Meet the Core Crew</h2>
+                <p class="text-[var(--text-muted)] text-lg leading-relaxed">While you may only see the mermaid under the water, flawless and safe performances require a dedicated, highly trained team operating both on the surface and beneath it.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative rounded-2xl overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/underwater (13).jpg" alt="Lead Performer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-[var(--text-main)] brand-font">Elara Vance</h4>
+                        <p class="text-[var(--accent-color)] text-sm font-semibold mb-4 uppercase tracking-wider">Lead Performer / Founder</p>
+                        <p class="text-[var(--text-muted)] text-sm mb-6 line-clamp-3">The face and fins of MermaidNow. Elara brings 10+ years of freediving experience and theatrical performance to every single aquatic show.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/underwater (14).jpg" alt="Lead Safety Diver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-[var(--text-main)] brand-font">Marcus Thorne</h4>
+                        <p class="text-[var(--accent-color)] text-sm font-semibold mb-4 uppercase tracking-wider">Head Safety Diver</p>
+                        <p class="text-[var(--text-muted)] text-sm mb-6 line-clamp-3">A certified rescue diver handling deep-water logistics, providing concealed air supplies, and ensuring performer and marine life safety.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-color)] text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                    <div class="h-64 overflow-hidden">
+                        <img src="images/underwater (15).jpg" alt="Creative Director" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-bold text-[var(--text-main)] brand-font">Sarah Lin</h4>
+                        <p class="text-[var(--accent-color)] text-sm font-semibold mb-4 uppercase tracking-wider">Logistics & Booking</p>
+                        <p class="text-[var(--text-muted)] text-sm mb-6 line-clamp-3">Coordinating complex global travel, managing venue requirements, and ensuring our silicone tails arrive in pristine condition.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--accent-color)] hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative overflow-hidden flex items-center border-b border-[var(--border-color)]">
+        <div class="absolute inset-0 z-0">
+            <img src="images/underwater (11).jpg" alt="Coral reef conservation" class="w-full h-full object-cover fixed opacity-90" />
+            <div class="absolute inset-0 bg-[#022c22]/80 mix-blend-multiply"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+            <div class="bg-[var(--bg-card)] rounded-3xl p-10 md:p-14 border border-[var(--border-color)] shadow-2xl max-w-4xl mx-auto text-center">
+                <div class="w-16 h-16 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--accent-color)] text-2xl mx-auto mb-8 border border-[var(--border-color)]">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold brand-font mb-6" style="color: var(--text-main);">Protecting Our Real-Life Counterparts</h2>
+                <p class="text-[var(--text-muted)] text-base leading-relaxed mb-10 max-w-2xl mx-auto">
+                    Mermaids may be myth, but the oceans we swim in are very real—and heavily threatened. MermaidNow believes that performers who profit from the beauty of the ocean have an absolute obligation to protect it.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10 text-center">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-circle-check text-[var(--accent-color)] text-3xl mb-4"></i>
+                        <p class="text-sm text-[var(--text-muted)]"><strong>Eco-Friendly Materials:</strong> We use platinum-cure, medical-grade silicones for our tails that do not leach harmful microplastics into delicate reef ecosystems.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-circle-check text-[var(--accent-color)] text-3xl mb-4"></i>
+                        <p class="text-sm text-[var(--text-muted)]"><strong>Coral Restoration:</strong> 5% of all commercial booking revenue is directly donated to verified coral reef restoration projects across the globe.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-circle-check text-[var(--accent-color)] text-3xl mb-4"></i>
+                        <p class="text-sm text-[var(--text-muted)]"><strong>Educational Outreach:</strong> During public aquarium shows, we partner with resident biologists to incorporate conservation messaging into the narrative.</p>
+                    </div>
+                </div>
+                <a href="contact.html" class="btn btn-solid w-full md:w-auto">Partner With Us for a Cause</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[var(--bg-secondary)] relative border-b border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-[var(--accent-color)] font-bold text-xs uppercase tracking-widest block mb-3">The Philosophy</span>
+                <h2 class="text-3xl md:text-5xl font-bold brand-font mb-6 leading-tight" style="color: var(--text-main);">Our Core Values</h2>
+                <p class="text-[var(--text-muted)] text-lg leading-relaxed mb-6">The guiding principles that dictate how we train, how we perform, and how we interact with our clients and the environment.</p>
+                <a href="services.html" class="inline-flex items-center gap-2 text-[var(--accent-dark)] font-bold hover:text-[var(--accent-color)] transition-colors border-b-2 border-transparent hover:border-[var(--accent-color)] pb-1">
+                    See our values in action <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-[var(--bg-card)] p-8 rounded-2xl border border-[var(--border-color)] shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-[var(--bg-secondary)] text-[var(--accent-color)] flex items-center justify-center text-2xl mb-6 border border-[var(--border-color)]">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-[var(--text-main)] brand-font mb-3">Uncompromising Safety</h4>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed max-w-sm">No performance is worth risking human or animal life. We strictly adhere to freediving safety protocols, buddy systems, and venue regulations.</p>
+                </div>
+
+                <div class="bg-[var(--bg-card)] p-8 rounded-2xl border border-[var(--border-color)] shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-[var(--bg-secondary)] text-[var(--accent-color)] flex items-center justify-center text-2xl mb-6 border border-[var(--border-color)]">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-[var(--text-main)] brand-font mb-3">Authentic Artistry</h4>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed max-w-sm">We reject the 'costume party' approach. Our performance is a physical discipline requiring immense athleticism masked entirely by graceful, theatrical expression.</p>
+                </div>
+
+                <div class="bg-[var(--bg-card)] p-8 rounded-2xl border border-[var(--border-color)] shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-[var(--bg-secondary)] text-[var(--accent-color)] flex items-center justify-center text-2xl mb-6 border border-[var(--border-color)]">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-[var(--text-main)] brand-font mb-3">Absolute Professionalism</h4>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed max-w-sm">We arrive early, communicate clearly, carry full liability insurance, and handle all logistical challenges quietly behind the scenes.</p>
+                </div>
+
+                <div class="bg-[var(--bg-card)] p-8 rounded-2xl border border-[var(--border-color)] shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                    <div class="w-14 h-14 rounded-full bg-[var(--bg-secondary)] text-[var(--accent-color)] flex items-center justify-center text-2xl mb-6 border border-[var(--border-color)]">
+                        <i class="fa-solid fa-earth-oceania"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-[var(--text-main)] brand-font mb-3">Ecological Respect</h4>
+                    <p class="text-[var(--text-muted)] text-sm leading-relaxed max-w-sm">We are guests in the water. We strictly forbid touching fragile marine life or coral, and we utilize our platform to promote ocean conservation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-10 pt-4">
+                <div class="lg:col-span-4">
+                    <div class="mb-6">
+                        <a href="index.html" class="brand-font text-2xl lg:text-3xl font-bold tracking-tight" style="color: var(--accent-dark); text-decoration: none;">MermaidNow</a>
+                    </div>
+                    <p class="opacity-80 leading-relaxed text-sm mb-6 max-w-sm" style="color: var(--text-muted);">
+                        Premier professional mermaid entertainment and underwater performing arts. Captivating audiences at aquariums, private events, and on-screen worldwide.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="social-link-circle"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link-circle"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link-circle"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div>
+                            <h4>Client Portal</h4>
+                            <ul class="space-y-3">
+                                <li><a href="login.html">Client Login</a></li>
+                                <li><a href="pricing.html">Book an Event</a></li>
+                                <li><a href="user.html">View Media Gallery</a></li>
+                                <li><a href="#">Rider & Requirements</a></li>
+                                <li><a href="#">Safety Protocols</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Services</h4>
+                            <ul class="space-y-3">
+                                <li><a href="services.html">Aquarium Tank Shows</a></li>
+                                <li><a href="services.html">Luxury Pool Parties</a></li>
+                                <li><a href="services.html">Underwater Modeling</a></li>
+                                <li><a href="services.html">Film & TV Doubles</a></li>
+                                <li><a href="services.html">Corporate Events</a></li>
+                            </ul>
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-1">
+                            <h4>Booking & Inquiries</h4>
+                            <ul class="space-y-3 text-[var(--text-muted)] text-sm">
+                                <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 me-3 shrink-0" style="color: var(--accent-color);"></i><span>Global Availability<br>Based in Los Angeles, CA</span></li>
+                                <li class="flex items-center"><i class="fas fa-phone me-3 shrink-0" style="color: var(--accent-color);"></i><a href="tel:+18005559463" class="break-all">1-800-555-SWIM</a></li>
+                                <li class="flex items-center"><i class="fas fa-envelope me-3 shrink-0" style="color: var(--accent-color);"></i><a href="mailto:booking@mermaidnow.com" class="break-all">booking@mermaidnow.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom flex flex-col md:flex-row justify-between items-center text-sm gap-4">
+                <p style="color: var(--text-muted);">&copy; 2026 MermaidNow Entertainment. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                    <a href="#">Performer Safety Policy</a>
+                    <a href="#">Cancellation Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Drawer Menu Logic
+        const mobileBtn = document.getElementById('mobile-btn'); 
+        const fullscreenMenu = document.getElementById('fullscreen-menu'); 
+        const closeMenu = document.getElementById('close-menu'); 
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        
+        function toggleMenu() { 
+            fullscreenMenu.classList.toggle('active'); 
+            drawerOverlay.classList.toggle('active');
+            document.body.style.overflow = fullscreenMenu.classList.contains('active') ? 'hidden' : 'auto';
+        }
+        
+        mobileBtn.onclick = toggleMenu; 
+        closeMenu.onclick = toggleMenu; 
+        drawerOverlay.onclick = toggleMenu; 
+        
+        // Theme Logic
+        const themeDesktop = document.getElementById('theme-toggle-desktop');
+        const themeMobile = document.getElementById('theme-toggle-mobile'); 
+        const theme = localStorage.getItem('theme') || 'light';
+
+        function updateThemeUI(isDark) {
+            if (isDark) {
+                document.body.classList.add('dark-mode'); 
+                if(themeMobile) themeMobile.classList.add('active');
+            } else {
+                document.body.classList.remove('dark-mode');
+                if(themeMobile) themeMobile.classList.remove('active');
+            }
+        }
+        
+        updateThemeUI(theme === 'dark');
+        
+        function toggleTheme() { 
+            const isDark = !document.body.classList.contains('dark-mode');
+            updateThemeUI(isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light'); 
+        }
+        
+        themeDesktop.onclick = toggleTheme; 
+        if(themeMobile) themeMobile.onclick = toggleTheme;
+        
+        // RTL Logic
+        const rtlBtn = document.getElementById('rtl-btn'); 
+        const rtlMobile = document.getElementById('rtl-toggle-mobile'); 
+        const dir = localStorage.getItem('dir') || 'ltr';
+        
+        if (dir === 'rtl') { 
+            document.documentElement.dir = 'rtl'; 
+        }
+        
+        function toggleRTL() { 
+            const isRTL = document.documentElement.dir === 'rtl'; 
+            document.documentElement.dir = isRTL ? 'ltr' : 'rtl'; 
+            localStorage.setItem('dir', isRTL ? 'ltr' : 'rtl'); 
+        }
+        
+        rtlBtn.onclick = toggleRTL; 
+        if(rtlMobile) rtlMobile.onclick = toggleRTL;
+    </script>
+</body>
+</html>
