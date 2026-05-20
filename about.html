@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | MermaidNow - Professional Mermaid & Underwater Performer</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/jpeg" href="images\pngtree-mermaid-icon-template-vector-beauty-silhouette-abstract-vector-png-image_12723382.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     
@@ -48,7 +49,7 @@
             --bg-card: #042F2E; /* Teal 950 */
             --text-main: #CCFBF1; /* Teal 100 */
             --text-muted: #99F6E4; /* Teal 200 */
-            --accent-color: #2DD4BF; /* Teal 400 */
+            --accent-color: #0D9488; /* Teal 400 */
             --accent-dark: #5EEAD4; /* Teal 300 */
             --border-color: #115E59; /* Teal 800 */
             --nav-bg: rgba(8, 47, 73, 0.90);
@@ -176,6 +177,26 @@
         .social-link-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; transition: all 0.3s; color: var(--text-main); background: var(--bg-card); }
         .social-link-circle:hover { background: var(--accent-color); color: #FFFFFF; border-color: var(--accent-color); transform: translateY(-3px); }
         .footer-bottom { border-top: 1px solid var(--border-color); padding: 24px 0; margin-top: 40px; }
+        /* DARK MODE */
+body.dark-mode {
+    --bg-color: #000000;          /* Main background black */
+    --bg-secondary: #0a0a0a;     /* Secondary sections */
+    --bg-card: #111111;          /* Cards/navbar/footer */
+    
+    --text-main: #ffffff;        /* Main text white */
+    --text-muted: #cfcfcf;       /* Muted text */
+
+    --accent-color: #0D9488;     
+    --accent-dark: #5EEAD4;
+
+    --border-color: #222222;
+
+    --nav-bg: rgba(0, 0, 0, 0.92);
+    --drawer-bg: #000000;
+    --drawer-text: #ffffff;
+
+    --menu-hover-bg: rgba(255, 255, 255, 0.08);
+}
     </style>
 </head>
 <body>
@@ -198,7 +219,7 @@
                     </div>
                 </div>
                 <a href="about.html" class="nav-link active">About</a>
-                <a href="services.html" class="nav-link">Services</a>
+                <a href="Exhibitions.html" class="nav-link">Exhibitions</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="blog.html" class="nav-link">Blog</a>
                 <a href="faq.html" class="nav-link">FAQ</a>
@@ -241,7 +262,7 @@
             <a href="index.html" class="mobile-link">Home Page 1</a>
             <a href="home-2.html" class="mobile-link">Home Page 2</a>
             <a href="about.html" class="mobile-link" style="color: var(--accent-color); border-top: 1px dashed var(--border-color);">About</a>
-            <a href="services.html" class="mobile-link">Services</a>
+            <a href="Exhibitions.html" class="mobile-link">Exhibitions</a>
             <a href="pricing.html" class="mobile-link">Pricing</a>
             <a href="blog.html" class="mobile-link">Blog</a>
             <a href="faq.html" class="mobile-link">FAQ</a>
@@ -287,8 +308,8 @@
                     Founded on a lifelong love for the ocean and formal theatrical training, MermaidNow brings a hyper-realistic, safe, and mesmerizing aquatic experience to audiences worldwide. Learn about our master freediving certifications, custom silicone tails, and commitment to marine conservation.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                    <a href="services.html" class="btn btn-solid w-full sm:w-auto group !py-3 sm:!py-4 !px-8 text-sm flex justify-center items-center gap-3">
-                        <span>Explore Our Services</span>
+                    <a href="Exhibitions.html" class="btn btn-solid w-full sm:w-auto group !py-3 sm:!py-4 !px-8 text-sm flex justify-center items-center gap-3">
+                        <span>Explore Our Exhibitions</span>
                         <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
                     </a>
                     <a href="contact.html" class="btn border-2 border-teal-100 text-white hover:bg-white hover:text-teal-900 w-full sm:w-auto !py-3 sm:!py-4 !px-8 text-sm transition-all flex justify-center items-center gap-2 backdrop-blur-sm">
@@ -323,7 +344,7 @@
                         </li>
                     </ul>
                     <div class="pt-2 border-t border-teal-500/20">
-                        <a href="user.html" class="block text-center w-full py-3 rounded bg-white text-teal-900 font-bold hover:bg-teal-50 transition-colors text-sm shadow-md">View Media Gallery</a>
+                        <a href="user.html" class="block text-center w-full py-3 rounded bg-white text-teal-900 font-bold hover:bg-[var(--accent-color)] hover:text-white transition-all duration-300 text-sm shadow-md hover:shadow-lg hover:-translate-y-1">View Media Gallery</a>
                     </div>
                 </div>
             </div>
@@ -500,7 +521,7 @@
                 <span class="text-[var(--accent-color)] font-bold text-xs uppercase tracking-widest block mb-3">The Philosophy</span>
                 <h2 class="text-3xl md:text-5xl font-bold brand-font mb-6 leading-tight" style="color: var(--text-main);">Our Core Values</h2>
                 <p class="text-[var(--text-muted)] text-lg leading-relaxed mb-6">The guiding principles that dictate how we train, how we perform, and how we interact with our clients and the environment.</p>
-                <a href="services.html" class="inline-flex items-center gap-2 text-[var(--accent-dark)] font-bold hover:text-[var(--accent-color)] transition-colors border-b-2 border-transparent hover:border-[var(--accent-color)] pb-1">
+                <a href="Exhibitions.html" class="inline-flex items-center gap-2 text-[var(--accent-dark)] font-bold hover:text-[var(--accent-color)] transition-colors border-b-2 border-transparent hover:border-[var(--accent-color)] pb-1">
                     See our values in action <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>
@@ -571,13 +592,13 @@
                             </ul>
                         </div>
                         <div>
-                            <h4>Services</h4>
+                            <h4>Exhibitions</h4>
                             <ul class="space-y-3">
-                                <li><a href="services.html">Aquarium Tank Shows</a></li>
-                                <li><a href="services.html">Luxury Pool Parties</a></li>
-                                <li><a href="services.html">Underwater Modeling</a></li>
-                                <li><a href="services.html">Film & TV Doubles</a></li>
-                                <li><a href="services.html">Corporate Events</a></li>
+                                <li><a href="Exhibitions.html">Aquarium Tank Shows</a></li>
+                                <li><a href="Exhibitions.html">Luxury Pool Parties</a></li>
+                                <li><a href="Exhibitions.html">Underwater Modeling</a></li>
+                                <li><a href="Exhibitions.html">Film & TV Doubles</a></li>
+                                <li><a href="Exhibitions.html">Corporate Events</a></li>
                             </ul>
                         </div>
                         <div class="sm:col-span-2 md:col-span-1">

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Client Login | MermaidNow</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/jpeg" href="images\pngtree-mermaid-icon-template-vector-beauty-silhouette-abstract-vector-png-image_12723382.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     
@@ -77,7 +78,7 @@
             --page-text: #CCFBF1; 
             --toggle-bg: #0C4A6E; 
             
-            --accent-color: #2DD4BF; /* Teal 400 */
+            --accent-color: #0D9488; /* Teal 400 */
             --accent-dark: #5EEAD4; /* Teal 300 */
             --btn-text: #042F2E; 
 
@@ -320,6 +321,68 @@
             .auth-btn { padding: 14px !important; font-size: 0.85rem !important; }
             .provider-btn { height: 42px !important; }
         }
+        /* DARK MODE */
+body.dark-mode {
+    /* MAIN BACKGROUNDS */
+    --bg-color: #000000;
+    --bg-secondary: #0a0a0a;
+
+    /* CARD */
+    --bg-card: #111111;
+    --card-border: #222222;
+
+    /* TEXT */
+    --text-main: #ffffff;
+    --text-muted: #bfbfbf;
+
+    /* INPUTS */
+    --input-bg: #0d0d0d;
+    --input-border: #2a2a2a;
+    --input-focus-bg: #161616;
+    --input-text: #ffffff;
+
+    /* TOP BAR */
+    --page-text: #ffffff;
+    --toggle-bg: #1a1a1a;
+
+    /* ACCENT */
+    --accent-color: #0D9488;
+    --accent-dark: #5EEAD4;
+
+    /* BUTTON TEXT */
+    --btn-text: #000000;
+
+    /* SHADOWS */
+    --shadow: 0 25px 50px -12px rgba(0,0,0,0.9);
+    --btn-shadow: 0 4px 14px rgba(45,212,191,0.25);
+    --btn-shadow-hover: 0 8px 24px rgba(45,212,191,0.45);
+}
+.utility-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:nowrap;
+}
+
+.utility-row a{
+    white-space:nowrap;
+}
+
+/* Mobile Responsive */
+@media (max-width:480px){
+    .utility-row{
+        flex-direction:row;
+        align-items:center;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .utility-row span,
+    .utility-row a{
+        font-size:0.78rem;
+    }
+}
     </style>
 </head>
 <body>
